@@ -12,6 +12,10 @@ import ru.alexeypostnov.cookflow.core.domain.SessionManager
 import ru.alexeypostnov.cookflow.core.data.repository.RecipeRepositoryImpl
 import ru.alexeypostnov.cookflow.core.data.service.CookFlowService
 import ru.alexeypostnov.cookflow.core.domain.repository.RecipesRepository
+import ru.alexeypostnov.cookflow.core.domain.usecase.DeleteFavouriteUseCase
+import ru.alexeypostnov.cookflow.core.domain.usecase.DeleteFavouriteUseCaseImpl
+import ru.alexeypostnov.cookflow.core.domain.usecase.PostFavouriteUseCase
+import ru.alexeypostnov.cookflow.core.domain.usecase.PostFavouriteUseCaseImpl
 import java.util.concurrent.TimeUnit
 
 private val networkModule = module {
@@ -19,7 +23,7 @@ private val networkModule = module {
     single { AuthInterceptor(get()) }
     single {
         Retrofit.Builder()
-            .baseUrl("http://192.168.0.101:8080/api/")
+            .baseUrl("http://109.191.237.209:8549/api/")
             .client(get())
             .addConverterFactory(GsonConverterFactory.create())
             .build()
@@ -40,9 +44,15 @@ private val repositoryModule = module {
     singleOf(::RecipeRepositoryImpl) bind RecipesRepository::class
 }
 
+private val usecaseModule = module {
+    singleOf(::PostFavouriteUseCaseImpl) bind PostFavouriteUseCase::class
+    singleOf(::DeleteFavouriteUseCaseImpl) bind DeleteFavouriteUseCase::class
+}
+
 val coreDataModule = module {
     includes(
         networkModule,
-        repositoryModule
+        repositoryModule,
+        usecaseModule
     )
 }

@@ -13,5 +13,7 @@ interface RecipesRepository {
     suspend fun deleteRecipeById(recipeId: Int): Result<Unit>
     suspend fun getRecipesByAuthorId(authorId: String): Flow<List<Recipe>>
     suspend fun getFavouriteRecipes(): Flow<List<Recipe>>
+    suspend fun postFavouriteRecipe(recipeId: Int): Result<Unit>
+    suspend fun deleteFavouriteRecipe(recipeId: Int): Result<Unit>
     suspend fun login(login: Login): LoginResponse
 }

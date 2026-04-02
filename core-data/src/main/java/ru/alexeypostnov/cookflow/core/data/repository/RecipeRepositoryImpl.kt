@@ -137,6 +137,44 @@ class RecipeRepositoryImpl(
         }
     }
 
+    override suspend fun postFavouriteRecipe(recipeId: Int): Result<Unit> =
+        try {
+            val response = service.postFavouriteRecipe(recipeId)
+
+            if (response.isSuccessful) {
+                Result.success(Unit)
+            } else {
+                when (response.code()) {
+                    HttpURLConnection.HTTP_UNAUTHORIZED -> Result.failure(CookFlowException.UnauthorizedException())
+                    HttpURLConnection.HTTP_FORBIDDEN -> Result.failure(CookFlowException.AccessDeniedException())
+                    else -> {
+                        Result.failure(CookFlowException.UnknownException(response.code()))
+                    }
+                }
+            }
+        } catch (e: Exception) {
+            Result.failure(CookFlowException.NoInternetException())
+        }
+
+    override suspend fun deleteFavouriteRecipe(recipeId: Int): Result<Unit> =
+        try {
+            val response = service.deleteFavouriteRecipe(recipeId)
+
+            if (response.isSuccessful) {
+                Result.success(Unit)
+            } else {
+                when (response.code()) {
+                    HttpURLConnection.HTTP_UNAUTHORIZED -> Result.failure(CookFlowException.UnauthorizedException())
+                    HttpURLConnection.HTTP_FORBIDDEN -> Result.failure(CookFlowException.AccessDeniedException())
+                    else -> {
+                        Result.failure(CookFlowException.UnknownException(response.code()))
+                    }
+                }
+            }
+        } catch (e: Exception) {
+            Result.failure(CookFlowException.NoInternetException())
+        }
+
     override suspend fun login(login: Login): LoginResponse =
         try {
             val response = service.login(login.toRequest())

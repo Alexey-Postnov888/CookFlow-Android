@@ -63,6 +63,11 @@ dependencies {
 
     implementation("androidx.constraintlayout:constraintlayout-compose-android:1.1.1")
 
+    implementation("io.coil-kt.coil3:coil-compose:3.0.0")
+    implementation("io.coil-kt.coil3:coil-network-okhttp:3.0.0")
+
+    implementation("com.eygraber:compose-placeholder-material3:1.0.12")
+
     implementation(project(":core-ui"))
     implementation(project(":core-domain"))
 }

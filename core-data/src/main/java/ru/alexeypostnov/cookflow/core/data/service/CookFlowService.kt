@@ -50,4 +50,14 @@ interface CookFlowService {
 
     @GET("recipes/favourites")
     suspend fun getFavouriteRecipes(): Response<RecipesResponse>
+
+    @POST("favourites/{recipeId}")
+    suspend fun postFavouriteRecipe(
+        @Path("recipeId") recipeId: Int
+    ): Response<CookFlowResponse>
+
+    @DELETE("favourites/{recipeId}")
+    suspend fun deleteFavouriteRecipe(
+        @Path("recipeId") recipeId: Int
+    ): Response<CookFlowResponse>
 }
