@@ -3,6 +3,7 @@ package ru.alexeypostnov.cookflow
 import android.app.Application
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
+import ru.alexeypostnov.cookflow.core.data.di.coreDataModule
 import ru.alexeypostnov.cookflow.di.appModule
 import ru.alexeypostnov.cookflow.feature.account.di.featureAccountModule
 import ru.alexeypostnov.cookflow.feature.favourites.di.featureFavouritesModule
@@ -18,6 +19,7 @@ class MyApplication: Application() {
             androidContext(this@MyApplication)
             modules(
                 appModule,
+                coreDataModule,
                 featureHomeModule,
                 featureFavouritesModule,
                 featureAccountModule,

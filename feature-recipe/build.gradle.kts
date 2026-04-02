@@ -46,6 +46,7 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
+    implementation(libs.androidx.compose.foundation.layout)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -54,14 +55,27 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
 
+    val voyager = "1.1.0-beta02"
+    implementation("cafe.adriel.voyager:voyager-navigator:$voyager")
+    implementation("cafe.adriel.voyager:voyager-tab-navigator:$voyager")
+    implementation("cafe.adriel.voyager:voyager-bottom-sheet-navigator:$voyager")
+    implementation("cafe.adriel.voyager:voyager-transitions:$voyager")
+
     val koin = "4.1.1"
     implementation("io.insert-koin:koin-android:$koin")
     implementation("io.insert-koin:koin-compose:$koin")
     implementation("io.insert-koin:koin-androidx-compose:$koin")
 
+    implementation("cafe.adriel.voyager:voyager-koin:${voyager}")
+
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
 
     implementation("androidx.constraintlayout:constraintlayout-compose-android:1.1.1")
+
+    implementation("io.coil-kt.coil3:coil-compose:3.0.0")
+    implementation("io.coil-kt.coil3:coil-network-okhttp:3.0.0")
+
+    implementation("com.eygraber:compose-placeholder-material3:1.0.12")
 
     implementation(project(":core-ui"))
     implementation(project(":core-domain"))
